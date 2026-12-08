@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan - Claudya & Nana</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts (Sudah dibersihkan dari duplikasi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section class="hero-section">
+        <!-- Background Image Container -->
+        <div class="hero-bg"></div>
+
+        <!-- Animated Running Text (Marquee) -->
+        <div class="ticker-wrapper">
+            <div class="ticker-track">
+                <!-- Elemen diulang agar animasi infinite seamless/tanpa terputus -->
+                <div class="ticker-item">
+                    <span class="line"></span>
+                    <span class="names">Clau <span class="ampersand">&</span> Nana</span>
+                    <span class="line"></span>
+                    <span class="star">*</span>
+                </div>
+                <div class="ticker-item">
+                    <span class="line"></span>
+                    <span class="names">Clau <span class="ampersand">&</span> Nana</span>
+                    <span class="line"></span>
+                    <span class="star">*</span>
+                </div>
+                <div class="ticker-item">
+                    <span class="line"></span>
+                    <span class="names">Clau <span class="ampersand">&</span> Nana</span>
+                    <span class="line"></span>
+                    <span class="star">*</span>
+                </div>
+                <div class="ticker-item">
+                    <span class="line"></span>
+                    <span class="names">Clau <span class="ampersand">&</span> Nana</span>
+                    <span class="line"></span>
+                    <span class="star">*</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="hero-content">
+            <!-- Quote Section -->
+            <div class="quote-box">
+                <p class="quote">
+                    “Jadi, mereka bukan lagi dua, melainkan satu.<br>Apa yang telah dipersatukan Allah,<br>tidak boleh diceraikan oleh siapa pun.”
+                </p>
+            </div>
+
+            <!-- Invitation To Section -->
+            <div class="invitation-details">
+                <p class="invitation-label">Kepada Yth.</p>
+                <h3 class="guest-name" id="guestName">Dear Guest</h3>
+            </div>
+
+            <!-- Action Button -->
+            <div class="cta-wrapper">
+                <button class="btn-open" id="btnOpen">Buka Undangan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE HOLY MATRIMONY -->
+    <div id="main-content" class="hidden">
+        <section id="insert-quote" class="insert">
+            <div class="verse-box">
+                <p class="verse-text">
+                    “Dua lebih baik daripada satu, karena upaya kerja sama mereka memberikan keuntungan ini: jika salah satu dari mereka jatuh, yang lain akan membantu rekannya untuk bangkit celakalah orang yang sendirian saat ia jatuh dan tidak ada seorang pun yang membantunya bangkit.
+                </p>
+                <p class="verse-text">
+                    Selain itu, jika dua orang tidur bersama, mereka akan saling menghangatkan; tetapi bagaimana mungkin seseorang bisa tetap hangat sendirian? Lagipula, seorang penyerang mungkin dapat mengalahkan orang yang sendirian, namun dua orang dapat melawannya; dan tali yang dipilin dari tiga utas tidak mudah diputuskan.""
+                </p>
+                <h4 class="verse-reference">Pengkhotbah 4:9–12</h4>
+            </div>
+        </section>
+
+        <!-- SECTION 4: HOW IT BEGAN (STORY TIMELINE) -->
+        <section class="story-section">
+            <!-- SISI KIRI: Timeline (Dapat di-scroll secara independen) -->
+            <div class="story-left">
+                <!-- Garis Vertikal Timeline Utama -->
+                <div class="timeline-axis"></div>
+
+                <!-- Teks Vertikal "How it began" & Dekorasi Bintang -->
+                <div class="story-header-sticky">
+                    <span class="story-star">*</span>
+                    <h2 class="story-title">Ceritanya..</h2>
+                </div>
+
+                <!-- Scrollable Timeline Items Container -->
+                <div class="timeline-content">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-body">
+                            <h3 class="story-year">2021</h3>
+                            <h4 class="story-subtitle">Pertemuan Tak Diduga</h4>
+                            <p class="story-desc">
+                                Pertama kali bertemu di kantor keluarga besar, Dapat tugas yang harus kerjain bareng. Belum kenal, belum tau nama, tapi diminta kerja bareng.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-body">
+                            <h3 class="story-year">2022</h3>
+                            <h4 class="story-subtitle">Dua Hati, Satu Cerita</h4>
+                            <p class="story-desc">
+                                Di tahun ini, kita mulai saling mengenal lebih dalam dan memutuskan punya rencana untuk menjalin hubungan yang lebih serius.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-body">
+                            <h3 class="story-year">2025</h3>
+                            <h4 class="story-subtitle">Niat</h4>
+                            <p class="story-desc">
+                                Tahun pendewasaan. Ditempa dengan berbagai cobaan dan rintangan, namun kita tetap saling mendukung dan berdoa bersama untuk masa depan kita.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-body">
+                            <h3 class="story-year">2026</h3>
+                            <h4 class="story-subtitle">Sebuah Doa</h4>
+                            <p class="story-desc">
+                                Tahun rencana jadi kenyataan, kita memutuskan untuk melangkah ke jenjang pernikahan dan mengikat janji suci di hadapan Tuhan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SISI KANAN: Slideshow 4 Gambar -->
+            <div class="story-right">
+                <div class="slideshow-container">
+                    <div class="slide fade active">
+                        <img src="image/Foto-21.jpg" alt="Story Image 1">
+                    </div>
+                    <div class="slide fade">
+                        <img src="image/Foto-8.jpg" alt="Story Image 2">
+                    </div>
+                    <div class="slide fade">
+                        <img src="image/Foto-10.jpg" alt="Story Image 3">
+                    </div>
+                    <div class="slide fade">
+                        <img src="image/Foto-18.jpg" alt="Story Image 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="matrimony-section" id="matrimonySection">
+            <div class="matrimony-container">
+                <!-- Kolom Kiri: Informasi Mempelai & Ayat -->
+                <div class="matrimony-left">
+                    <!-- Watermark Logo/Shape di Latar Belakang Kiri -->
+                    <div class="bg-watermark"></div>
+
+                    <div class="groom-info">
+                        <h2 class="couple-name">Nana Christian Magal</h2>
+                        <p class="parents-info">
+                            Anak pertama dari<br>
+                            Bapak Michael Magal (Alm)<br>
+                            & Ibu Maria Adelheid Yeli
+                        </p>
+                    </div>
+
+                    <div class="ampersand-divider">&</div>
+
+                    <div class="bride-info">
+                        <h2 class="couple-name" style="text-align: right;">Claudya Aritonang</h2>
+                        <p class="parents-info text-right">
+                            Anak pertama dari<br>
+                            Bapak Wilton Ompu Sunggu (Alm)<br>
+                            & Ibu Anita Antoni
+                        </p>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Pembatas Garis Tengah -->
+                <div class="vertical-divider"></div>
+
+                <!-- Kolom Kanan: Detail Acara & Action Buttons -->
+                <div class="matrimony-right">
+                    <div class="event-details">
+                        <h3 class="event-subtitle">Pemberkatan<br>Kudus</h3>
+
+                        <p class="event-time-location">
+                            Minggu, 11.00 AM<br>
+                            Gereja St. Mikael Kranji, Bekasi
+                        </p>
+
+                        <h3 class="event-subtitle">Resepsi<br>Pernikahan</h3>
+
+                        <p class="event-time-location">
+                            Minggu, 01.00 PM<br>
+                            Harapan Jaya, Bekasi
+                        </p>
+                        
+                        <div class="event-date">
+                            <span class="date-num">27</span>
+                            <span class="date-month">DESEMBER</span>
+                            <span class="date-year">2026</span>
+                        </div>
+
+                        <!-- Grouping Tombol Keduanya -->
+                        <div class="action-buttons">
+                            <!-- Link otomatis membuat Google Calendar Reminder -->
+                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Holy+Matrimony+Nana+%26+Claudya&dates=20261227T040000Z/20261227T060000Z&details=Pemberkatan+Pernikahan+Nana+%26+Claudya&location=Gereja+St.+Mikael+Kranji,+Bekasi" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="btn-gold">
+                                Tambahkan ke Google Calendar
+                            </a>
+
+                            <!-- Link otomatis mengarahkan ke Google Maps Gereja St Mikael Kranji Bekasi -->
+                            <a href="https://www.google.com/maps/search/?api=1&query=Gereja+St.+Mikael+Kranji+Bekasi" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="btn-gold">
+                                Lokasi Pemberkatan
+                            </a>
+
+                            <!-- Link otomatis mengarahkan ke Google Maps Harapan Jaya Bekasi -->
+                            <a href="https://maps.app.goo.gl/N2w7Mo9WXhPWs5J49" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="btn-gold">
+                                Lokasi Resepsi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Teks Vertikal di Pinggir Kanan -->
+                    <div class="side-watermark">
+                        CLAU & NANA | The Holy Matrimony
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: COUNTDOWN TIMER -->
+        <section class="countdown-section">
+            <!-- Background Image & Gradient Overlay -->
+            <div class="countdown-bg"></div>
+            <div class="countdown-overlay"></div>
+
+            <!-- Decorative Star Background (Kanan) -->
+            <div class="star-decorative">*</div>
+
+            <div class="countdown-container">
+                <h3 class="countdown-title">Kita menikah dalam...</h3>
+
+                <div class="timer-grid">
+                    <!-- Month -->
+                    <div class="timer-box">
+                        <span class="timer-number" id="cd-months">00</span>
+                        <span class="timer-label">Bulan</span>
+                    </div>
+
+                    <div class="timer-divider"></div>
+
+                    <!-- Week -->
+                    <div class="timer-box">
+                        <span class="timer-number" id="cd-weeks">00</span>
+                        <span class="timer-label">Minggu</span>
+                    </div>
+
+                    <div class="timer-divider"></div>
+
+                    <!-- Day -->
+                    <div class="timer-box">
+                        <span class="timer-number" id="cd-days">00</span>
+                        <span class="timer-label">Hari</span>
+                    </div>
+
+                    <div class="timer-divider"></div>
+
+                    <!-- Hour -->
+                    <div class="timer-box">
+                        <span class="timer-number" id="cd-hours">00</span>
+                        <span class="timer-label">Jam</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- SECTION 5: GALLERY PHOTO -->
+        <section class="gallery-section">
+            <!-- Dekorasi Bintang Kiri Atas -->
+            <div class="gallery-star">*</div>
+
+            <div class="gallery-container">
+                <!-- SISI KIRI: Main Featured Image (Full Display) -->
+                <div class="gallery-main">
+                    <img id="mainGalleryImg" src="image/Foto-1.jpg" alt="Featured Gallery Image">
+                </div>
+
+                <!-- SISI KANAN: Grid Thumbnail & Caption -->
+                <div class="gallery-sidebar">
+                    <!-- Grid 3x3 Thumbnail Images -->
+                    <div class="thumbnail-grid">
+                        <div class="thumb-item active" onclick="changeMainImage('image/Foto-1.jpg', this)">
+                            <img src="image/Foto-1.jpg" alt="Thumbnail 1">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-3.jpg', this)">
+                            <img src="image/Foto-3.jpg" alt="Thumbnail 2">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-6.jpg', this)">
+                            <img src="image/Foto-6.jpg" alt="Thumbnail 3">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-7.jpg', this)">
+                            <img src="image/Foto-7.jpg" alt="Thumbnail 4">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-10.jpg', this)">
+                            <img src="image/Foto-10.jpg" alt="Thumbnail 5">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-19.jpg', this)">
+                            <img src="image/Foto-19.jpg" alt="Thumbnail 6">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-16.jpg', this)">
+                            <img src="image/Foto-16.jpg" alt="Thumbnail 7">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-8.jpg', this)">
+                            <img src="image/Foto-8.jpg" alt="Thumbnail 8">
+                        </div>
+                        <div class="thumb-item" onclick="changeMainImage('image/Foto-9.jpg', this)">
+                            <img src="image/Foto-9.jpg" alt="Thumbnail 9">
+                        </div>
+                    </div>
+
+                    <!-- Text Caption Kuning Emas di Bawah Grid -->
+                    <p class="gallery-caption">
+                        Dengan rasa syukur yang tulus kepada Tuhan kita, kami dengan tulus mengundang Anda untuk ikut serta dan memberikan doa serta berkah Anda di Perjamuan Pernikahan kami.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 5: WISHES, GIFTS & RSVP -->
+        <section class="wishes-section">
+            <div class="wishes-container">
+                <!-- Box Ucapan Selamat (Form input ucapan) -->
+                <div class="wishes-form-card">
+                    <input type="text" id="greetingsName" class="wishes-input" placeholder="Nama Anda" required>
+                    <textarea id="greetingsText" class="wishes-textarea" placeholder="Tulis ucapan dan doa Anda." maxlength="150" required></textarea>
+                    
+                    <div class="wishes-form-footer">
+                        <button type="button" class="btn-send" id="btnSendGreetings">Kirim</button>
+                        <!-- Counter Karakter (Maksimal 150) -->
+                        <span class="char-counter" id="charCounter">150</span>
+                    </div>
+                </div>
+
+                <!-- Subtitle Gift -->
+                <p class="section-subtext">
+                    Kebahagiaan Anda adalah hadiah yang sangat bermakna bagi kami. Dan jika Anda ingin menyampaikan cinta Anda melalui hadiah, Anda dapat memberikan hadiah melalui metode cashless.
+                </p>
+
+                <!-- Cards E-Wallet / Bank -->
+                <div class="cards-grid">
+                    <!-- Card 1: Mandiri -->
+                    <div class="wallet-card">
+                        <span class="wallet-brand brand-mandiri">Mandiri</span>
+                        <p class="account-number" id="accMandiri">0123456789123</p>
+                        <h4 class="account-name">Claudya Aritonang</h4>
+                        <button class="btn-copy" onclick="copyToClipboard('accMandiri', this)">Copy Number</button>
+                    </div>
+
+                    <!-- Card 2: Gopay -->
+                    <div class="wallet-card">
+                        <span class="wallet-brand brand-gopay">Gopay</span>
+                        <p class="account-number" id="accGopay">0856789123456</p>
+                        <h4 class="account-name">Claudya Aritonang</h4>
+                        <button class="btn-copy" onclick="copyToClipboard('accGopay', this)">Copy Number</button>
+                    </div>
+                </div>
+
+                <!-- Subtitle Attendance -->
+                <p class="section-subtext">
+                    Karena kapasitas terbatas, kami mohon Anda untuk mengonfirmasi kehadiran melalui tautan
+                </p>
+
+                <!-- Tombol Confirm Attendance (Membuka Floating Modal) -->
+                <div class="rsvp-action-wrapper">
+                    <button type="button" class="btn-confirm" id="btnOpenRsvp">Konfirmasi Kehadiran</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: DISPLAY UCAPAN (Tampil hanya jika ada ucapan) -->
+        <section class="greetings-display-section" id="greetingsSection">
+            <div class="greetings-scroll-wrapper" id="greetingsTrack">
+                <!-- Kartu Ucapan akan masuk di sini secara otomatis melalui JavaScript -->
+            </div>
+        </section>
+
+        <!-- UPDATE MODAL RSVP DI INDEX.HTML -->
+        <div class="rsvp-modal-overlay" id="rsvpModal">
+            <div class="rsvp-modal-card">
+                <button class="rsvp-close-btn" id="btnCloseRsvp">&times;</button>
+                <h3 class="rsvp-title">Konfirmasi Kehadiran</h3>
+
+                <!-- Container untuk Notifikasi/Alert -->
+                <div id="rsvpAlert" class="rsvp-alert" style="display: none;"></div>
+
+                <form id="rsvpForm" autocomplete="off">
+                    <div class="rsvp-input-group">
+                        <label for="rsvpName">Nama</label>
+                        <input type="text" id="rsvpName" name="nama" placeholder="Nama Anda" required>
+                    </div>
+
+                    <div class="rsvp-input-group">
+                        <label for="rsvpEmail">Email</label>
+                        <input type="email" id="rsvpEmail" name="email" placeholder="name@gmail.com" required>
+                        <small class="email-error" id="emailError" style="color: #ff4d4d; font-size: 0.8rem; display: none;"></small>
+                    </div>
+
+                    <div class="rsvp-input-group">
+                        <label for="rsvpGuests">Jumlah Tamu</label>
+                        <select id="rsvpGuests" name="jumlah_kehadiran" required>
+                            <option value="" disabled selected>Pilih Jumlah Tamu</option>
+                            <option value="1 orang">1</option>
+                            <option value="2 orang">2</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-rsvp-submit" id="btnSubmitRsvp">Kirim Konfirmasi</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SECTION 7: CLOSING / THANK YOU SECTION -->
+        <section class="footer-section">
+            <!-- Background Image & Linear Gradient Overlay -->
+            <div class="footer-bg"></div>
+            <div class="footer-overlay"></div>
+
+            <!-- Watermark Bintang Dekoratif di Kanan Bawah -->
+            <div class="footer-star-decorative">*</div>
+
+            <div class="footer-container">
+                <!-- Teks Ucapan Terima Kasih (Atas) -->
+                <p class="thankyou-text">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami atas kehadiran Anda di hari yang penuh berkah ini.<br>
+                    Terima kasih atas kehadiran dan doa Anda. Tuhan melindungi Anda.
+                </p>
+
+                <!-- Initial / Inisial Nama Pasangan (Tengah) -->
+                <div class="couples-initial">
+                    <span class="initial-row">Clau & Na</span>
+                </div>
+
+                <!-- Credit Footer (Bawah)-->
+                <div class="credits-box">
+                    <p class="credits-label">Made with love by:</p>
+                    <p class="credits-author">Nana Christian Magal</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Tambahkan preload="auto" & tipe audio/mp3 yang sesuai untuk file .mp3 -->
+    <audio id="bg-music" src="audio/audio-wedding-NC.mp3" type="audio/mp3" loop preload="auto" playsinline>
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Tombol Kontrol Musik Melayang (Floating Button) -->
+    <button id="music-control" class="music-btn hidden" aria-label="Toggle Music">
+        <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cassette-tape preview-icon">
+        <rect width="20" height="16" x="2" y="4" rx="2"/>
+        <circle cx="8" cy="10" r="2"/>
+        <path d="M8 12h8"/>
+        <circle cx="16" cy="10" r="2"/>
+        <path d="m6 20 .7-2.9A1.4 1.4 0 0 1 8.1 16h7.8a1.4 1.4 0 0 1 1.4 1l.7 3"/>
+        </svg>
+    </button>
+</body>
+</html>

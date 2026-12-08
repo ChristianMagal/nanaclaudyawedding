@@ -1,0 +1,1689 @@
+/* Reset Basic */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sembunyikan konten utama di awal */
+.hidden {
+  display: none !important;
+}
+
+/* Opsional: Tambahkan animasi fade-in saat konten muncul */
+#main-content {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero Section Base */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 0;
+    overflow: hidden;
+}
+
+/* 4. Penempatan Latar Belakang Gambar */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ganti URL gambar latar belakang Anda di bawah ini */
+    background-image: url('image/Foto-10.jpg'); 
+    background-size: cover;
+    background-position: 0 60%;
+    background-repeat: no-repeat;
+    z-index: 1; /* Berada di belakang teks */
+    /* Opsional: Efek overlay jika gambar terlalu terang agar teks tetap terbaca */
+    background-color: rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0a0a0a 0%, #00000000) 50%;
+    z-index: 2; /* Overlay di atas gambar tapi di bawah teks */
+}
+
+/* 3. Teks Berjalan (Marquee Infinite Loop) */
+.ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-top: 40px;
+    z-index: 2;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 15s linear infinite;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.ticker-item .names {
+    font-size: 6rem;
+    font-weight: 100;
+    letter-spacing: 1px;
+    color: #000000;
+    font-family: "Inter", sans-serif;
+}
+
+.ticker-item .ampersand {
+    font-weight: 100;
+    font-size: 3rem;
+    margin: 0 10px;
+}
+
+.ticker-item .line {
+    display: inline-block;
+    width: 120px;
+    height: 2px;
+    background-color: #000000;
+}
+
+.ticker-item .star {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-left: 10px;
+    transform: translateY(10px);
+}
+
+/* Keyframes Animasi Kanan ke Kiri Seamless */
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-25%); /* Bergerak sejauh 1 set item */
+    }
+}
+
+/* Container Konten Konten Utama */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 80px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    z-index: 3;
+}
+
+.quote-box {
+    margin-bottom: 40px;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.invitation-details {
+    margin-bottom: 50px;
+}
+
+.invitation-label {
+    font-style: italic;
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.guest-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* Tombol Open Invitation */
+.cta-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-open {
+    background-color: #f1b811;
+    color: #000000;
+    border: none;
+    padding: 16px 42px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-open:hover {
+    background-color: #443835;
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+/* Responsif Mobile & Tablet */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 0 24px;
+    }
+
+    .hero-bg {
+        background-image: url('image/Foto-17.jpg'); 
+        background-size: cover;
+        background-position: 50%;
+}
+    
+    .ticker-item .names {
+        font-size: 2.5rem;
+    }
+    
+    .ticker-item .line {
+        width: 60px;
+    }
+
+    .ticker-item .star {
+        font-size: 2rem;
+    }
+
+    .quote {
+        font-size: 0.95rem;
+        transform: translateY(35px);
+    }
+
+    .invitation-label {
+        transform: translateY(20px);
+        font-size: 1.2rem;
+    }
+
+    .guest-name {
+        transform: translateY(20px);
+        font-size: 1.3rem;
+    }
+}
+
+
+/* ==========================================
+   SECTION INSERT 1: The Bible Quote
+   ========================================== */
+.insert {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  background-image: url('image/Foto-22.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 3;
+  margin: 0 auto;
+}
+
+.verse-box {
+  max-width: 100vw;
+}
+
+.verse-text {
+  font-size: 1.55rem;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  text-align: center;
+  width: 500px;
+}
+
+.verse-reference {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  margin-top: 25px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .insert {
+    display: flex;
+    align-items: flex-start; /* Mendorong teks ke bagian atas layar */
+    background-image: url('image/Foto-15a.jpg');
+    background-position: center bottom; /* Menjaga bagian bawah/subjek foto tetap terlihat utuh */
+    padding-top: 48px; /* Atur nilai ini (misal: 32px atau 60px) untuk menggeser naik/turun */
+  }
+
+  .verse-box {
+    margin: 0 auto;
+    padding-top: 0;
+    width: 100%;
+  }
+
+  .verse-text {
+    font-size: 0.9rem;
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   SECTION 2: MATRIMONY STYLES
+   ========================================== */
+.matrimony-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0d0d0d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    overflow: hidden;
+    z-index: 2;
+}
+.matrimony-section::before {
+    content: '';
+    inset: 0;
+    position: absolute;
+    background-image: url('image/cat-han-W_5Eakb1598-unsplash.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.4;
+}
+
+.matrimony-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Kolom Kiri --- */
+.matrimony-left {
+    flex: 1;
+    padding-right: 60px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.bg-watermark {
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.groom-info, .bride-info {
+    position: relative;
+}
+
+.couple-name {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1.1;
+    font-family: "Inter", sans-serif;
+}
+
+.parents-info {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #cccccc;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.parents-info.text-right {
+    text-align: right;
+}
+
+.ampersand-divider {
+    font-size: 3.5rem;
+    font-weight: 300;
+    text-align: center;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+/* --- Pembatas Garis --- */
+.vertical-divider {
+    width: 2px;
+    background-color: #ffffff;
+    margin: 0 40px;
+    align-self: stretch;
+}
+
+/* --- Kolom Kanan --- */
+.matrimony-right {
+    flex: 1;
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.event-subtitle {
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
+
+.date-num {
+    font-size: 3rem;
+    font-weight: 200;
+    line-height: 0.85;
+}
+
+.date-month {
+    font-size: 3rem;
+    font-weight: 200;
+    line-height: 0.85;
+}
+
+.date-year {
+    font-size: 3rem;
+    font-weight: 200;
+    line-height: 0.85;
+}
+
+.event-time-location {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+/* Tombol Akses (Add to Calendar & Open Maps) */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-gold {
+    display: inline-block;
+    background-color: #f1b811;
+    color: #000000;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(241, 184, 17, 0.2);
+}
+
+.btn-gold:hover {
+    background-color: #d9a40c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(241, 184, 17, 0.3);
+}
+
+/* Watermark Vertikal Samping */
+.side-watermark {
+    position: absolute;
+    right: -70px;
+    bottom: 20px;
+    transform: rotate(90deg);
+    transform-origin: right bottom;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #d9a40c;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+/* --- Penyesuaian Responsif (Mobile & Tablet) --- */
+@media (max-width: 900px) {
+    .matrimony-container {
+        flex-direction: column;
+    }
+
+    .matrimony-left, .matrimony-right {
+        padding: 0;
+        width: 100%;
+    }
+
+    .vertical-divider {
+        width: 100%;
+        height: 1px;
+        margin: 40px 0;
+    }
+
+    .side-watermark {
+        position: static;
+        transform: none;
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn-gold {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   SECTION 3: COUNTDOWN TIMER STYLES
+   ========================================== */
+.countdown-section {
+    position: relative;
+    width: 100%;
+    /* 4. Tidak full layar desktop (ukuran compact/banner) */
+    padding: 100px 20px;
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 2. Latar Belakang Gambar & Overlay Gradasi */
+.countdown-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Masukkan URL gambar background di sini nanti */
+    background-image: url('image/Foto-11.jpg');
+    background-size: cover;
+    background-position: 0% 65%;
+    z-index: 1;
+    filter: grayscale();
+    opacity: 30%;
+}
+
+.countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradasi dari bawah ke atas: Hitam 100% (bawah) -> Hitam 0% (atas) */
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
+    z-index: 2;
+}
+
+/* Watermark Bintang di sebelah kanan */
+.star-decorative {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 280px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+}
+
+.countdown-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.countdown-title {
+    font-size: 2.8rem;
+    font-weight: 100;
+    letter-spacing: 4px;
+    font-family: "Inter", sans-serif;
+    font-style: italic;
+    margin-bottom: 60px;
+    color: #ffffff;
+}
+
+.timer-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.timer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.timer-number {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.timer-label {
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 400;
+    color: #e0e0e0;
+}
+
+/* Garis pembatas putus-putus antar angka */
+.timer-divider {
+    width: 1px;
+    height: 70px;
+    border-right: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+/* Responsif Mobile & Tablet */
+@media (max-width: 768px) {
+    .countdown-section {
+        padding: 60px 15px;
+    }
+
+    .countdown-title {
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+    }
+
+    .timer-grid {
+        gap: 10px;
+    }
+
+    .timer-box {
+        min-width: 60px;
+    }
+
+    .timer-number {
+        font-size: 2.2rem;
+    }
+
+    .timer-label {
+        font-size: 0.85rem;
+    }
+
+    .timer-divider {
+        height: 45px;
+    }
+
+    .star-decorative {
+        font-size: 160px;
+        right: -30px;
+    }
+}
+
+/* ==========================================
+   SECTION 4: STORY TIMELINE STYLES
+   ========================================== */
+.story-section {
+    width: 100%;
+    height: 100vh; /* Full screen desktop */
+    display: flex;
+    background-color: #ffffff;
+    overflow: hidden; /* Mencegah overflow seluruh section */
+}
+
+/* --- SISI KIRI: Timeline Container --- */
+.story-left {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow-y: auto; /* Scrollable jika konten timeline panjang */
+    overflow-x: hidden;
+    padding: 60px 40px 60px 140px; /* Space kiri untuk judul vertikal */
+    background-color: #ffffff;
+    /* Custom Scrollbar agar rapi */
+    scrollbar-width: thin;
+    scrollbar-color: #000000 #f1f1f1;
+}
+
+.story-left::-webkit-scrollbar {
+    width: 5px;
+}
+.story-left::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.story-left::-webkit-scrollbar-thumb {
+    background: #000000;
+}
+
+/* Garis Aksis Vertikal Utama */
+.timeline-axis {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 80px;
+    width: 2px;
+    height: 100%;
+    background-color: #000000;
+}
+
+/* Header Vertikal ("How it began" & Bintang) */
+.story-header-sticky {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.story-star {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #000000;
+    margin-top: 40px;
+    line-height: 1;
+}
+
+.story-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 3.8rem;
+    font-weight: 200;
+    color: #000000;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    white-space: nowrap;
+    font-family: "Inter", sans-serif;
+}
+
+/* Item Timeline */
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Titik & Garis Cabang Node */
+.timeline-node {
+    position: absolute;
+    left: -60px;
+    top: 16px;
+    width: 14px;
+    height: 14px;
+    background-color: #000000;
+    border-radius: 50%;
+}
+
+.timeline-node::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 14px;
+    width: 46px;
+    height: 2px;
+    background-color: #000000;
+}
+
+.story-year {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #f1b811; /* Warna Kuning Emas */
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.story-subtitle {
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+.story-desc {
+    font-size: 0.85rem;
+    color: #333333;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+/* --- SISI KANAN: Slideshow 4 Gambar --- */
+.story-right {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    background-color: #f5f5f5;
+}
+
+.slideshow-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+}
+
+/* Penyesuaian Responsif (Tablet/Mobile) */
+@media (max-width: 900px) {
+    .story-section {
+        flex-direction: column-reverse;
+        height: auto;
+    }
+
+    .story-left {
+        width: 100%;
+        height: auto;
+        padding: 40px 20px 40px 100px;
+    }
+
+    .story-right {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .story-header-sticky {
+        width: 60px;
+    }
+
+    .timeline-axis {
+        left: 60px;
+    }
+
+    .timeline-node {
+        left: -40px;
+    }
+
+    .timeline-node::before {
+        width: 26px;
+    }
+}
+
+
+
+/* ==========================================
+   SECTION 5: GALLERY STYLES
+   ========================================== */
+.gallery-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    overflow: hidden;
+}
+
+/* Bintang Kiri Atas */
+.gallery-star {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 4rem;
+    font-weight: 800;
+    color: #000000;
+    line-height: 1;
+}
+
+.gallery-container {
+    display: flex;
+    width: 100%;
+    max-width: 1180px;
+    gap: 32px;
+    align-items: stretch;
+}
+
+/* Sisi Kiri: Main Image Container */
+.gallery-main {
+    flex: 1.5;
+    background-color: #dcdcdc; /* Color placeholder sebelum image di-load */
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    position: relative;
+}
+
+.gallery-main img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Sisi Kanan: Grid & Text */
+.gallery-sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+    filter: grayscale();
+}
+
+.thumb-item {
+    aspect-ratio: 1 / 1;
+    background-color: #dcdcdc;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thumb-item:hover {
+    opacity: 0.8;
+}
+
+/* Indikator thumbnail yang aktif dipilih */
+.thumb-item.active {
+    border-color: #f1b811;
+}
+
+/* Caption Teks Kuning Emas */
+.gallery-caption {
+    color: #f1b811;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.45;
+    max-width: 420px;
+}
+
+.gallery-watermark {
+    color: #999999;
+}
+
+/* Penyesuaian Responsif (Tablet/Mobile) */
+@media (max-width: 900px) {
+  .gallery-section {
+    padding: 70px 20px 40px 20px;
+  }
+
+  .gallery-star {
+    top: 20px;
+    left: 20px;
+    font-size: 2.8rem;
+  }
+
+  .gallery-container {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gallery-main {
+    flex: none;
+    width: 100%;
+    height: auto; /* Tinggi mengikuti proporsi asli foto */
+    min-height: unset;
+    aspect-ratio: unset;
+    background-color: transparent; /* Menghilangkan sisa ruang abu-abu di pinggir foto */
+  }
+
+  .gallery-main img {
+    position: static; /* Melepas kunci posisi absolute agar tinggi container menyesuaikan gambar */
+    width: 100%;
+    height: auto;
+    object-fit: contain; /* Menampilkan seluruh bagian foto tanpa terpotong */
+    border-radius: 4px;
+  }
+
+  .thumbnail-grid {
+    gap: 10px;
+  }
+
+  .gallery-caption {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* ==========================================
+   SECTION 5: WISHES, GIFTS & RSVP STYLES
+   ========================================== */
+.wishes-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+}
+
+.wishes-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('image/cat-han-W_5Eakb1598-unsplash.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    z-index: 2;
+}
+
+.wishes-container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 3;
+}
+
+/* Card Form Ucapan */
+.wishes-form-card {
+    background-color: #a4b3b6;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.wishes-input {
+    width: 100%;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    color: #333333;
+    outline: none;
+}
+
+.wishes-textarea {
+    width: 100%;
+    height: 110px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    color: #333333;
+    resize: none;
+    outline: none;
+}
+
+.wishes-input::placeholder,
+.wishes-textarea::placeholder {
+    color: #888888;
+    font-style: italic;
+}
+
+.wishes-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-send {
+    background-color: #2b2321;
+    color: #ffffff;
+    border: none;
+    padding: 10px 36px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-send:hover {
+    background-color: #443835;
+}
+
+.char-counter {
+    font-style: italic;
+    color: #333333;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.section-subtext {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #d1d1d1;
+    line-height: 1.5;
+}
+
+/* E-Wallet Grid Cards */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.wallet-card {
+    background-color: #d9d9d9;
+    border-radius: 24px;
+    padding: 24px;
+    position: relative;
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 170px;
+}
+
+.wallet-brand {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.brand-mandiri { color: #1a237e; }
+.brand-gopay { color: #00880c; }
+
+.account-number {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #222222;
+    margin-top: 15px;
+}
+
+.account-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.btn-copy {
+    background-color: #2b2321;
+    color: #ffffff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-copy:hover {
+    background-color: #443835;
+}
+
+/* Tombol Confirm Attendance */
+.rsvp-action-wrapper {
+    width: 100%;
+}
+
+.btn-confirm {
+    width: 100%;
+    background-color: #f1b811;
+    color: #000000;
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-confirm:hover {
+    background-color: #d9a40c;
+}
+
+/* ==========================================
+   SECTION 6: DISPLAY GREETINGS SLIDER
+   ========================================== */
+.greetings-display-section {
+    display: none; /* Default display none jika belum ada ucapan */
+    width: 100%;
+    background-color: #0f0f0f;
+    padding: 40px 0 80px 0;
+    overflow: hidden;
+}
+
+.greetings-scroll-wrapper {
+    display: flex;
+    gap: 24px;
+    padding: 0 40px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #f1b811 #1a1a1a;
+}
+
+.greetings-scroll-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+
+.greetings-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #f1b811;
+    border-radius: 10px;
+}
+
+.greeting-card {
+    flex: 0 0 320px;
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 32px 28px;
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.greeting-card-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000000;
+    line-height: 1.1;
+}
+
+.greeting-card-text {
+    font-size: 0.9rem;
+    color: #333333;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   FLOATING MODAL RSVP STYLES
+   ========================================== */
+.rsvp-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.rsvp-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rsvp-modal-card {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 440px;
+    border-radius: 24px;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    color: #000000;
+}
+
+.rsvp-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #666666;
+}
+
+.rsvp-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #000000;
+}
+
+#rsvpForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rsvp-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rsvp-input-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #333333;
+}
+
+.rsvp-input-group input,
+.rsvp-input-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.rsvp-input-group input:focus,
+.rsvp-input-group select:focus {
+    border-color: #f1b811;
+}
+
+.btn-rsvp-submit {
+    background-color: #f1b811;
+    color: #000000;
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-rsvp-submit:hover {
+    background-color: #d9a40c;
+}
+
+/* Styling Notifikasi Alert di Modal RSVP */
+.rsvp-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.rsvp-alert.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.rsvp-alert.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.rsvp-alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .greetings-scroll-wrapper {
+        padding: 0 20px;
+    }
+
+    .greeting-card {
+        flex: 0 0 260px;
+    }
+    .wishes-container {
+        max-width: 90%;
+    }
+    .wishes-container p{
+        font-size: 80%;
+    }
+    .wishes-container h4{
+        font-size: 90%;
+    }
+    
+    #charCounter, #btnOpenRsvp {
+        font-size: 70%;
+    }
+    #greetingsName, #greetingsText, #btnSendGreetings {
+        font-size: 80%;
+    }
+}
+
+
+/* ==========================================
+   SECTION 7: CLOSING / THANK YOU SECTION STYLES
+   ========================================== */
+.footer-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+/* Background Image & Overlay Gradasi */
+.footer-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ganti URL gambar background penutup Anda di sini nanti */
+    background-image: url('image/Foto-9.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.footer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Linear gradient dari bawah ke atas: Hitam 100% (bawah) -> Hitam 0% (atas) */
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2;
+}
+
+/* Decorative Star (Pojok Kanan Bawah) */
+.footer-star-decorative {
+    position: absolute;
+    right: -40px;
+    bottom: -60px;
+    font-size: 320px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+}
+
+/* Content Container */
+.footer-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(100vh - 120px);
+    text-align: center;
+}
+
+/* 1. Teks Terima Kasih (Top) */
+.thankyou-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #f1b811;
+    line-height: 1.6;
+    margin-top: 20px;
+    font-weight: 400;
+}
+
+/* 2. Inisial NA & CLAU (Middle) */
+.couples-initial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.initial-row {
+  font-size: 4rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
+/* 3. Credit Footer (Bottom) */
+.credits-box {
+    margin-bottom: 10px;
+}
+
+.credits-label {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #aaaaaa;
+    margin-bottom: 2px;
+}
+
+.credits-author {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Penyesuaian Responsif Mobile */
+@media (max-width: 768px) {
+    .thankyou-text {
+        font-size: 0.95rem;
+    }
+
+    .initial-row {
+        font-size: 2.8rem;
+        letter-spacing: 2px;
+    }
+
+    .initial-ampersand {
+        font-size: 2.2rem;
+    }
+
+    .footer-star-decorative {
+        font-size: 200px;
+        right: -30px;
+        bottom: -40px;
+    }
+}
+
+
+/* Tombol Kontrol Musik Melayang */
+.music-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Animasi Icon Putar saat Musik Ditingkatkan/Diputar */
+.music-btn.playing svg {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sembunyikan tombol musik di awal sebelum Open Invitation diklik */
+.music-btn.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================== */
+.reveal-item {
+  opacity: 0;
+  will-change: opacity, transform;
+  --anim-duration: 0.75s;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--anim-delay, 1ms);
+}
+
+/* 1. Fade In (Muncul halus tanpa geser) */
+.reveal-fade {
+  transform: none;
+}
+
+/* 2. Fade In Left (Muncul dari arah kiri) */
+.reveal-fade-left {
+  transform: translateX(-36px);
+}
+
+/* 3. Zoom In (Membesar halus dari skala kecil) */
+.reveal-zoom {
+  transform: scale(0.86);
+}
+
+/* State aktif ketika elemen masuk ke area pandang (viewport) */
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.quote {
+  --anim-duration: 1.2s;
+  --anim-delay: 200ms;
+}
+
+.story-left {
+  --anim-duration: 1s;
+  --anim-delay: 300ms;
+}
+
+.thumbnail-grid .thumb-item {
+  --anim-duration: 0.6s;
+}
+
+/* Hormati pengaturan perangkat yang menonaktifkan animasi berlebih */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
