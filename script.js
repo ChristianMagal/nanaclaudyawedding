@@ -1,9 +1,9 @@
 /* ==========================================================================
-   WEDDING INVITATION - FULL JAVASCRIPT LOGIC (ALL-IN-ONE GOOGLE SHEETS)
+   WEDDING INVITATION - FULL JAVASCRIPT LOGIC (FINAL & CLEANED)
    ========================================================================== */
 
 // 1. TEMPEL URL WEB APP APPS SCRIPT BARU ANDA DI BAWAH INI:
-const GOOGLE_SCRIPT_URL = 'TEMPEL_URL_WEB_APP_ANDA_DI_SINI';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYR0jxoNMiNGyAJD4dwO0Ew8FGiOon2FzWuoiFplWucYUpJvWzlidqxzCdmrKiS61P_w/exec';
 
 const VALID_EMAIL_PROVIDERS = [
   'gmail.com', 'yahoo.com', 'yahoo.co.id', 'outlook.com',
@@ -12,30 +12,38 @@ const VALID_EMAIL_PROVIDERS = [
 
 const WEDDING_TARGET_DATE = new Date('December 27, 2026 11:00:00').getTime();
 
+// --------------------------------------------------------------------------
 // 2. HELPER FUNCTIONS
+// --------------------------------------------------------------------------
 function validateStrictEmail(email) {
   const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   if (!re.test(String(email).toLowerCase())) {
     return { valid: false, message: 'Invalid Email' };
   }
+
   const domain = email.split('@')[1].toLowerCase();
+
   if (domain.endsWith('.con') || domain.endsWith('.co.i') || domain.endsWith('.com.i')) {
     return { valid: false, message: 'Typo domain! Do you mean .com or .co.id?' };
   }
+
   const isKnownProvider = VALID_EMAIL_PROVIDERS.some(provider => domain === provider);
   if (!isKnownProvider && !domain.endsWith('.ac.id') && !domain.endsWith('.go.id') && !domain.endsWith('.co.id') && !domain.endsWith('.com')) {
     return { valid: false, message: 'Use a valid email address (example: @gmail.com).' };
   }
+
   return { valid: true };
 }
 
 function copyToClipboard(elementId, btnElement) {
   const textElement = document.getElementById(elementId);
   if (!textElement) return;
+
   navigator.clipboard.writeText(textElement.textContent).then(() => {
     const originalText = btnElement.textContent;
     btnElement.textContent = 'Copied!';
     btnElement.style.backgroundColor = '#00880c';
+
     setTimeout(() => {
       btnElement.textContent = originalText;
       btnElement.style.backgroundColor = '#2b2321';
@@ -47,11 +55,13 @@ function changeMainImage(imageSrc, clickedThumb) {
   const mainImg = document.getElementById('mainGalleryImg');
   const allThumbs = document.querySelectorAll('.thumb-item');
   if (!mainImg) return;
+
   mainImg.style.opacity = '0.3';
   setTimeout(() => {
     mainImg.src = imageSrc;
     mainImg.style.opacity = '1';
   }, 150);
+
   allThumbs.forEach(thumb => thumb.classList.remove('active'));
   if (clickedThumb) clickedThumb.classList.add('active');
 }
@@ -62,7 +72,9 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// --------------------------------------------------------------------------
 // 3. MAIN INITIALIZATION
+// --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   const openBtn = document.getElementById("btnOpen");
   const mainContent = document.getElementById("main-content");
@@ -289,12 +301,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btnElement.disabled = true;
 
     try {
-      const formData = new FormData();
-      formData.append('action', 'deleteWish');
-      formData.append('id', wishId);
-      formData.append('pin', pin);
+      const payload = new URLSearchParams();
+      payload.append('action', 'deleteWish');
+      payload.append('id', wishId);
+      payload.append('pin', pin);
 
-      const response = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData });
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: payload
+      });
       const result = await response.json();
 
       if (result.status === 'DELETED') {
@@ -331,12 +346,15 @@ document.addEventListener('DOMContentLoaded', () => {
       btnSendGreetings.disabled = true;
 
       try {
-        const formData = new FormData();
-        formData.append('action', 'addWish');
-        formData.append('nama', nameVal);
-        formData.append('pesan', textVal);
+        const payload = new URLSearchParams();
+        payload.append('action', 'addWish');
+        payload.append('nama', nameVal);
+        payload.append('pesan', textVal);
 
-        const response = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData });
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: payload
+        });
         const result = await response.json();
 
         if (result.status === 'SUCCESS') {
@@ -349,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
           btnSendGreetings.style.cursor = 'not-allowed';
           await loadWishes();
         } else {
-          throw new Error('Server response error');
+          throw new Error(result.message || 'Server response error');
         }
       } catch (error) {
         alert('Gagal mengirim ucapan. Periksa koneksi internet Anda.');
@@ -421,15 +439,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const formData = new FormData(rsvpForm);
-      formData.append('action', 'rsvp');
+      const payload = new URLSearchParams(new FormData(rsvpForm));
+      payload.append('action', 'rsvp');
 
       if (btnSubmitRsvp) {
         btnSubmitRsvp.textContent = 'Checking...';
         btnSubmitRsvp.disabled = true;
       }
 
-      fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData })
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: payload
+      })
         .then(res => res.json())
         .then(data => {
           if (data.status === 'EXISTS') {
@@ -438,14 +459,17 @@ document.addEventListener('DOMContentLoaded', () => {
               rsvpAlert.textContent = 'You Are Confirmed!';
               rsvpAlert.style.display = 'block';
             }
-          } else {
+          } else if (data.status === 'SUCCESS') {
             if (rsvpAlert) {
               rsvpAlert.className = 'rsvp-alert success';
               rsvpAlert.textContent = 'Thank you! Your attendance has been confirmed.';
               rsvpAlert.style.display = 'block';
             }
             rsvpForm.reset();
+          } else {
+            throw new Error(data.message || 'RSVP error');
           }
+
           if (!confirmedEmails.includes(emailVal)) {
             confirmedEmails.push(emailVal);
             localStorage.setItem('confirmedRSVPEmails', JSON.stringify(confirmedEmails));
